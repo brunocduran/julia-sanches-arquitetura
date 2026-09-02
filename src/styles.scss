@@ -1,1 +1,2 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Italiana&display=swap');
+:root{--ink:#3b1e17;--rust:#963427;--paper:#faf7f2;--soft:#f3ebe4;--line:#e7d8cf;--serif:'Italiana',serif;--sans:'DM Sans',sans-serif}*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300}button,a{font:inherit}button{color:inherit}img{display:block;max-width:100%}
