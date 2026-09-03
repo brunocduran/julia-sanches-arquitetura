@@ -270,7 +270,7 @@ h3 {
 .contact-grid span {
   text-transform: uppercase;
   letter-spacing: 0.25em;
-  font-size: 9px;
+  font-size: 10px;
   color: var(--rust);
 }
 .about-details p {
@@ -311,8 +311,8 @@ h3 {
   position: relative;
 }
 .contact-grid strong {
-  font-family: var(--serif);
-  font-size: 21px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
   font-weight: 400;
   margin-top: auto;
 }
@@ -565,4 +565,15 @@ footer button {
   .project-card img {
     transition: none;
   }
+}
+.contact-section footer .footer-logo {
+  width: 140px !important;
+  height: auto !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block;
+  flex: 0 0 auto;
+  filter: none;
+  mix-blend-mode: multiply;
 }
