@@ -58,6 +58,8 @@ export class Home {
 
   readonly projectTypes = ['Residencial', 'Interiores', 'Comercial', 'Ainda não sei'];
 
+  private animations?: Promise<typeof import('../animations')>;
+
   activeSection = signal('home');
   menuOpen = signal(false);
   form = { name: '', type: '', city: '', message: '' };
@@ -92,14 +94,14 @@ export class Home {
         win.removeEventListener('resize', onScroll);
       });
 
-      if (win.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       let killed = false;
       let cleanup = () => {};
       destroyRef.onDestroy(() => {
         killed = true;
         cleanup();
       });
-      import('../animations').then(({ revealOnScroll }) => {
+      this.animations = import('../animations');
+      this.animations.then(({ revealOnScroll }) => {
         if (!killed) cleanup = revealOnScroll(this.host.nativeElement);
       });
     });
@@ -111,14 +113,11 @@ export class Home {
 
   scrollTo(id: string) {
     this.menuOpen.set(false);
-    const el = this.document.getElementById(id);
-    const win = this.document.defaultView;
-    if (!el || !win) return;
-    const reduce = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    win.scrollTo({
-      top: el.getBoundingClientRect().top + win.scrollY - 90,
-      behavior: reduce ? 'auto' : 'smooth',
-    });
+    if (!this.animations) {
+      this.document.getElementById(id)?.scrollIntoView();
+      return;
+    }
+    this.animations.then(({ scrollToSection }) => scrollToSection(id));
   }
 
   sendQuote() {
