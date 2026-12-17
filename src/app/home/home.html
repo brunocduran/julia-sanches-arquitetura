@@ -1,0 +1,228 @@
+<header class="nav-shell">
+  <a class="brand" href="#home" (click)="$event.preventDefault(); scrollTo('home')">
+    <img
+      src="/assets/logo-horizontal.webp"
+      width="560"
+      height="109"
+      alt="Júlia Sanches Arquitetura e Interiores"
+    />
+  </a>
+  <button
+    class="menu-toggle"
+    type="button"
+    (click)="menuOpen.set(!menuOpen())"
+    [attr.aria-expanded]="menuOpen()"
+    [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+  >
+    <span></span><span></span>
+  </button>
+  <nav [class.open]="menuOpen()" aria-label="Seções do site">
+    @for (item of navItems; track item.id) {
+      <a
+        href="#{{ item.id }}"
+        [class.active]="activeSection() === item.id"
+        [attr.aria-current]="activeSection() === item.id ? 'true' : null"
+        (click)="$event.preventDefault(); scrollTo(item.id)"
+        >{{ item.label }}</a
+      >
+    }
+  </nav>
+  <button class="contact-cta" type="button" (click)="scrollTo('contato')">
+    Falar com o estúdio
+  </button>
+</header>
+
+<main>
+  <section id="home" class="home-section section-pad">
+    <div class="intro reveal">
+      <div>
+        <span class="eyebrow">Arquitetura e interiores</span>
+        <h1>Espaços com<br /><em>presença.</em></h1>
+      </div>
+      <p>Projetos que nascem da observação do lugar, da luz e da vida que acontece dentro dele.</p>
+    </div>
+    <div class="category-track">
+      @for (card of categories; track card.id; let first = $first) {
+        <button class="category-card reveal" type="button" (click)="scrollTo(card.id)">
+          <div class="image-wrap">
+            <img
+              [src]="card.cover.base + '-800.webp'"
+              [srcset]="srcset(card.cover.base)"
+              sizes="(max-width: 900px) 84vw, 33vw"
+              width="1600"
+              height="917"
+              [attr.fetchpriority]="first ? 'high' : null"
+              [alt]="card.cover.alt"
+            />
+          </div>
+          <span>{{ card.n }}</span>
+          <h2>{{ card.title }}</h2>
+          <p>{{ card.tagline }}</p>
+          <b aria-hidden="true">↗</b>
+        </button>
+      }
+    </div>
+  </section>
+
+  @for (category of categories; track category.id) {
+    <section [id]="category.id" class="portfolio-section section-pad">
+      <div class="section-heading reveal">
+        <div>
+          <span class="eyebrow">Categoria</span>
+          <h2>{{ category.title }}</h2>
+        </div>
+        <p>{{ category.desc }}</p>
+      </div>
+      <div class="project-grid">
+        @for (project of projectsOf(category.id); track project.slug) {
+          <a class="project-card reveal" [routerLink]="['/projeto', project.slug]">
+            <div class="image-wrap">
+              <img
+                [src]="project.images[0].base + '-800.webp'"
+                [srcset]="srcset(project.images[0].base)"
+                sizes="(max-width: 900px) 100vw, 50vw"
+                width="1600"
+                height="917"
+                loading="lazy"
+                decoding="async"
+                [alt]="project.images[0].alt"
+              />
+            </div>
+            <div class="project-copy">
+              <div>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.subtitle }}</p>
+              </div>
+              <span>{{ project.year }}</span>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+  }
+
+  <section id="sobre" class="about-section section-pad reveal">
+    <div class="about-copy">
+      <span class="eyebrow">Sobre</span>
+      <h2>Júlia Sanches</h2>
+      <p>
+        Júlia Sanches é arquiteta dedicada a criar residências, interiores e espaços comerciais que
+        equilibram clareza, conforto e identidade.
+      </p>
+      <p>
+        Seu trabalho parte da observação do lugar (a orientação do sol, o percurso do corpo e os
+        materiais) para chegar a espaços de aparência simples e construção precisa.
+      </p>
+      <p>
+        O estúdio acompanha cada projeto do primeiro traço aos detalhes finais, sempre com escuta
+        próxima e atenção artesanal.
+      </p>
+      <div class="about-details">
+        <div>
+          <span>Atuação</span>
+          <p>Residencial · Interiores · Comercial</p>
+        </div>
+        <div>
+          <span>Estúdio</span>
+          <p>São Paulo, Brasil</p>
+        </div>
+      </div>
+    </div>
+    <img
+      src="/assets/julia-arquiteta-800.webp"
+      width="716"
+      height="855"
+      loading="lazy"
+      decoding="async"
+      alt="Retrato da arquiteta Júlia Sanches"
+    />
+  </section>
+
+  <section id="processo" class="process-section section-pad">
+    <div class="section-heading reveal">
+      <div>
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do primeiro traço<br />à entrega</h2>
+      </div>
+      <p>
+        Um processo claro, em etapas, para que você saiba o que esperar em cada momento e tome
+        decisões com segurança.
+      </p>
+    </div>
+    <ol class="process-steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="reveal">
+          <span>{{ '0' + (i + 1) }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section id="contato" class="contact-section section-pad">
+    <div class="contact-panel reveal">
+      <span class="eyebrow light">Contato</span>
+      <h2>Vamos conversar sobre<br />o seu projeto?</h2>
+      <div class="contact-layout">
+        <form class="quote-form" (ngSubmit)="sendQuote()">
+          <p class="form-intro">
+            Conte um pouco sobre o que você precisa. A mensagem abre no WhatsApp, pronta para
+            enviar.
+          </p>
+          <label>
+            <span>Seu nome</span>
+            <input name="name" [(ngModel)]="form.name" autocomplete="name" required />
+          </label>
+          <label>
+            <span>Tipo de projeto</span>
+            <select name="type" [(ngModel)]="form.type">
+              <option value="">Selecione</option>
+              @for (t of projectTypes; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+          </label>
+          <label>
+            <span>Cidade</span>
+            <input name="city" [(ngModel)]="form.city" autocomplete="address-level2" />
+          </label>
+          <label class="full">
+            <span>Conte sobre o projeto</span>
+            <textarea
+              name="message"
+              rows="3"
+              [(ngModel)]="form.message"
+              placeholder="Ex.: reforma de apartamento de 80 m², quero integrar sala e cozinha."
+            ></textarea>
+          </label>
+          <button type="submit" class="full">Enviar pelo WhatsApp</button>
+        </form>
+        <div class="contact-grid">
+          <a
+            href="https://www.instagram.com/juliasanchesarquitetura/"
+            target="_blank"
+            rel="noopener"
+            ><span>Instagram</span><strong>@juliasanchesarquitetura</strong></a
+          ><a [href]="whatsapp" target="_blank" rel="noopener"
+            ><span>WhatsApp</span><strong>(17) 99631-0520</strong></a
+          ><a href="mailto:sanchesj058@gmail.com"
+            ><span>E-mail</span><strong>sanchesj058&#64;gmail.com</strong></a
+          >
+        </div>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <img
+        class="footer-logo"
+        src="/assets/logo-horizontal.webp"
+        width="560"
+        height="109"
+        loading="lazy"
+        alt="Júlia Sanches Arquitetura e Interiores"
+      />
+      <span>© {{ year }} Júlia Sanches · Arquitetura e Interiores</span>
+      <button type="button" (click)="scrollTo('home')">Voltar ao topo ↑</button>
+    </footer>
+  </section>
+</main>

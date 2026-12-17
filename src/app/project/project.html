@@ -1,0 +1,136 @@
+@let p = project();
+<header class="project-topbar">
+  <a class="brand" routerLink="/">
+    <img
+      src="/assets/logo-horizontal.webp"
+      width="560"
+      height="109"
+      alt="Júlia Sanches Arquitetura e Interiores"
+    />
+  </a>
+  <a class="back" routerLink="/" [fragment]="p.category"
+    >← Voltar<span class="hide-mobile"> ao portfólio</span></a
+  >
+</header>
+
+<main class="project-page">
+  <header class="project-heading">
+    <div>
+      <span class="eyebrow">{{ categoryTitle() }}</span>
+      <h1>{{ p.title }}</h1>
+    </div>
+    <p class="project-subtitle">{{ p.subtitle }}</p>
+  </header>
+
+  <div class="project-intro">
+    <p class="project-description">{{ p.description }}</p>
+    <dl class="project-facts">
+      <div>
+        <dt>Ano</dt>
+        <dd>{{ p.year }}</dd>
+      </div>
+      <div>
+        <dt>Categoria</dt>
+        <dd>{{ categoryTitle() }}</dd>
+      </div>
+      <div>
+        <dt>Escopo</dt>
+        <dd>{{ p.scope }}</dd>
+      </div>
+      @if (p.location) {
+        <div>
+          <dt>Local</dt>
+          <dd>{{ p.location }}</dd>
+        </div>
+      }
+      @if (p.area) {
+        <div>
+          <dt>Área</dt>
+          <dd>{{ p.area }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  <div class="project-gallery" [class.last-full]="p.images.length % 2 === 0">
+    @for (image of p.images; track image.base; let first = $first) {
+      <button type="button" class="gallery-item" [class.featured]="first" (click)="open($index)">
+        <img
+          [src]="image.base + '-1600.webp'"
+          [srcset]="srcset(image.base)"
+          [attr.sizes]="first ? '100vw' : '(max-width: 900px) 100vw, 50vw'"
+          width="1600"
+          height="917"
+          [attr.loading]="first ? null : 'lazy'"
+          [attr.fetchpriority]="first ? 'high' : null"
+          decoding="async"
+          [alt]="image.alt"
+        />
+        <span class="sr-only">Ampliar imagem</span>
+      </button>
+    }
+  </div>
+
+  <section class="project-cta">
+    <div>
+      <span class="eyebrow">Gostou deste projeto?</span>
+      <h2>Vamos criar o seu.</h2>
+    </div>
+    <a class="cta-button" [href]="whatsapp()" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  </section>
+
+  <a class="next-project" [routerLink]="['/projeto', nextProject().slug]">
+    <span class="eyebrow">Próximo projeto</span>
+    <strong>{{ nextProject().title }} →</strong>
+  </a>
+
+  <footer class="site-footer">
+    <img
+      class="footer-logo"
+      src="/assets/logo-horizontal.webp"
+      width="560"
+      height="109"
+      loading="lazy"
+      alt="Júlia Sanches Arquitetura e Interiores"
+    />
+    <span>© {{ year }} Júlia Sanches · Arquitetura e Interiores</span>
+    <a routerLink="/" fragment="residencial">Ver outros projetos</a>
+  </footer>
+</main>
+
+@if (lightbox() !== null) {
+  @let current = p.images[lightbox()!];
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="p.title"
+    (click)="close()"
+  >
+    <img
+      [src]="current.base + '-1600.webp'"
+      [alt]="current.alt"
+      (click)="$event.stopPropagation()"
+    />
+    <button type="button" class="lb-close" (click)="close()" aria-label="Fechar">×</button>
+    @if (p.images.length > 1) {
+      <button
+        type="button"
+        class="lb-prev"
+        (click)="$event.stopPropagation(); step(-1)"
+        aria-label="Imagem anterior"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="lb-next"
+        (click)="$event.stopPropagation(); step(1)"
+        aria-label="Próxima imagem"
+      >
+        ›
+      </button>
+      <span class="lb-count">{{ lightbox()! + 1 }} / {{ p.images.length }}</span>
+    }
+  </div>
+}
