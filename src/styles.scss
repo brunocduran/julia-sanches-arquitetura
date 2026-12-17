@@ -112,6 +112,7 @@ nav a.active:after {
 }
 .menu-toggle {
   display: none;
+  cursor: pointer;
 }
 .section-pad {
   width: min(1440px, calc(100% - 48px));
@@ -359,13 +360,7 @@ h3 {
   top: 26px;
   color: var(--rust);
 }
-@media (max-width: 900px) {
-  .nav-shell {
-    top: 10px;
-    width: calc(100% - 20px);
-    height: 64px;
-    padding: 8px 12px;
-  }
+@media (max-width: 1180px) {
   .contact-cta {
     display: none;
   }
@@ -400,6 +395,14 @@ h3 {
   }
   nav.open {
     display: flex;
+  }
+}
+@media (max-width: 900px) {
+  .nav-shell {
+    top: 10px;
+    width: calc(100% - 20px);
+    height: 64px;
+    padding: 8px 12px;
   }
   .section-pad {
     width: calc(100% - 28px);
