@@ -4,8 +4,8 @@
   --paper: #faf7f2;
   --soft: #f3ebe4;
   --line: #e7d8cf;
-  --serif: 'Italiana', serif;
-  --sans: 'DM Sans', sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Manrope', system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -15,7 +15,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 400;
 }
 button,
 a {
@@ -137,7 +137,8 @@ h1,
 h2,
 h3 {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 300;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 .intro h1 {
@@ -146,7 +147,7 @@ h3 {
   margin-top: 24px;
 }
 .intro h1 em {
-  font-weight: 400;
+  font-weight: 300;
   color: var(--rust);
 }
 .intro > p {
@@ -309,6 +310,7 @@ h3 {
 }
 .about-details p {
   font-family: var(--serif);
+  font-weight: 300;
   font-size: 18px;
 }
 .contact-section {
@@ -665,6 +667,7 @@ h3 {
 }
 .project-subtitle {
   font-family: var(--serif);
+  font-weight: 300;
   font-size: 26px;
   color: var(--rust);
   margin: 0 0 10px;
@@ -700,6 +703,7 @@ h3 {
 .project-facts dd {
   margin: 8px 0 0;
   font-family: var(--serif);
+  font-weight: 300;
   font-size: 20px;
 }
 .project-gallery {
@@ -756,7 +760,7 @@ h3 {
 }
 .next-project strong {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 300;
   font-size: clamp(30px, 4vw, 52px);
   transition: color 0.25s;
 }
